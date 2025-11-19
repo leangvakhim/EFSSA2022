@@ -15,7 +15,7 @@ class wsn_coverage:
 
     def fitness_function(self, x):
         sensor_pos = x.reshape((self.n_sensor, 2))
-        is_covered = np.zeros(self.total, dtype=bool)
+        is_covered = np.zeros(self.total_points, dtype=bool)
         for sensor in sensor_pos:
             dis_sq = (self.grid_points[:, 0] - sensor[0])**2 + (self.grid_points[:, 1] - sensor[1])**2
             r_sq = self.sensing_radius**2

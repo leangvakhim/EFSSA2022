@@ -1,4 +1,5 @@
 import numpy as np
+from tqdm import tqdm
 import copy
 
 class efssa:
@@ -61,7 +62,7 @@ class efssa:
     def optimize(self):
         self.elite_reverse_strategy()
         fitness_history = []
-        for t in range(self.max_iter):
+        for t in tqdm(range(self.max_iter), desc="EFSSA Optimization: "):
             sorted_indices = np.argsort(self.fitness)[::-1]
             self.population = self.population[sorted_indices]
             self.fitness = self.fitness[sorted_indices]
@@ -84,7 +85,7 @@ class efssa:
             self.population = np.clip(self.population, self.lb, self.ub)
 
             for i in range(n_producers, self.n_individuals):
-                if i > self.n / 2:
+                if i > self.n_individuals / 2:
                     # eq 10 (hungry)
                     term = (self.population[-1] - self.population[i]) / ((i+1)**2)
                     self.population[i] = np.random.normal(0, 1, self.dim) * np.exp(term)
@@ -97,7 +98,7 @@ class efssa:
             self.fitness = np.array([self.fitness_func(x) for x in self.population])
 
             n_scouts = int(self.n_individuals * self.sd)
-            scout_indices = np.random.choice(self.n_individuals, n_scouts, raplace=False)
+            scout_indices = np.random.choice(self.n_individuals, n_scouts, replace=False)
 
             for i in scout_indices:
                 if self.fitness[i] < self.global_best_fit:
@@ -114,7 +115,7 @@ class efssa:
             self.fitness = np.array([self.fitness_func(x) for x in self.population])
 
             fitness_history.append(self.global_best_fit)
-            print(f"Iteration {t+1}/{self.max_iter}: Best Fitness = {self.global_best_fit:.4e}")
+            # print(f"Iteration {t+1}/{self.max_iter}: Best Fitness = {self.global_best_fit:.4e}")
 
         return self.global_best_pos, self.global_best_fit, fitness_history
 
