@@ -3,8 +3,8 @@ from efssa import efssa
 from plot_efssa import plot_efssa
 
 if __name__ == "__main__":
-    area = 90
-    n_sensor = 80
+    area = 50
+    n_sensor = 25
     sensing_radius = 7
     max_iter = 500
     pop_size = 50

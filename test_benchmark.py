@@ -11,18 +11,18 @@ from benchmark import benchmark_library
 # f13: "foxholes"    f14: "kowalik"     F15: "hartman"
 
 if __name__ == "__main__":
-    func_name = 'sphere'
+    func_name = 'schwefel-1'
     func, lb, ub, dim, target = benchmark_library.get_function(func_name)
     max_iter = 500
     pop_size = 50
     all_best_fitness = []
     print(f"Running benchmark is: {func_name}")
-    for i in range(30):
+    for i in range(1):
         efssa_optimizer = efssa(func, dim, pop_size, max_iter, lb, ub)
         best_pos, best_fit, history = efssa_optimizer.optimize()
         value = -best_fit
-        real_values = abs(value - target)
-        all_best_fitness.append(real_values)
+        # real_values = abs(value - target)
+        all_best_fitness.append(value)
 
     mean_error = np.mean(all_best_fitness)
     std_error = np.std(all_best_fitness)

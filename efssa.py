@@ -60,9 +60,10 @@ class efssa:
         return np.clip(new_pos, self.lb, self.ub)
 
     def optimize(self):
-        self.elite_reverse_strategy()
+
         fitness_history = []
         for t in tqdm(range(self.max_iter), desc="EFSSA Optimization: "):
+            self.elite_reverse_strategy()
             sorted_indices = np.argsort(self.fitness)[::-1]
             self.population = self.population[sorted_indices]
             self.fitness = self.fitness[sorted_indices]
@@ -77,7 +78,7 @@ class efssa:
             for i in range(n_producers):
                 if r2 < self.st:
                     # eq 8 & 9 (safe mode)
-                    self.population[i] = self.population[i] * np.exp(-i / (np.random.rand() * self.max_iter))
+                    self.population[i] = self.population[i] * np.exp(-t / (np.random.rand() * self.max_iter))
                 else:
                     # eq 8 n (danger mode -  make an escape jump)
                     self.population[i] = self.population[i] + np.random.normal(0, 1, self.dim)
